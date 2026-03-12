@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Integrity X" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Integrity X">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500 selection:text-white flex flex-col">
+    
+    <nav class="flex items-center justify-between px-8 py-6 max-w-7xl mx-auto w-full">
+      <%= link_to root_path, class: "flex items-center gap-2" do %>
+        <div class="w-8 h-8 rounded bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/30">
+          EG
+        </div>
+        <span class="text-xl font-bold tracking-tight">ExamGuard<span class="text-indigo-400">.ai</span></span>
+      <% end %>
+
+      <div class="flex gap-4">
+        <% if user_signed_in? %>
+          <%= link_to "Dashboard", dashboard_path, class: "px-5 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors" %>
+          <%= button_to "Sign Out", destroy_user_session_path, method: :delete, class: "px-5 py-2 text-sm font-medium bg-white text-slate-900 rounded-full hover:bg-indigo-50 transition-colors shadow-lg shadow-white/10" %>
+        <% else %>
+          <%= link_to "Sign In", new_user_session_path, class: "px-5 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors" %>
+          <%= link_to "Get Started", new_user_registration_path, class: "px-5 py-2 text-sm font-medium bg-white text-slate-900 rounded-full hover:bg-indigo-50 transition-colors shadow-lg shadow-white/10" %>
+        <% end %>
+      </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-8 py-16 flex flex-col items-center justify-center flex-grow w-full">
+      <%= flash[:notice] ? "<div class='text-green-400 mb-4'>#{flash[:notice]}</div>".html_safe : "" %>
+      <%= flash[:alert] ? "<div class='text-red-400 mb-4'>#{flash[:alert]}</div>".html_safe : "" %>
+      
+      <%= yield %>
+    </main>
+    
+  </body>
+</html>
